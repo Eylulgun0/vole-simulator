@@ -1,0 +1,1 @@
+# CPU çekirdeği: yazmaçlar, PC, IR, getir-çöz-yürüt döngüsü
