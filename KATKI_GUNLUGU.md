@@ -4,3 +4,5 @@
 | 9 Aralık | Hayrunnisa Aris | Rol A | 'memory.py' ve 'vole.py' iskeleti, katkı günlüğü eklendi | 1 saat| https://github.com/Eylulgun0/vole-simulator/commit/1bdeac4929ea22ac1db09c8045bb577fb39c01a8 |
 | 9 Aralık | Eylül Gün | Rol B | Depo açıldı, ekip davet edildi, çalışma planı oluşturuldu | 1 saat | - |
 | 9 Aralık | Eylül Gün | Rol B | 'cpu.py iskeleti | 30 dakika | https://github.com/Eylulgun0/vole-simulator/commit/bb3cfcff340fd6614b34fdea9a61f95a6b53de9c |
+
+| 9 Aralık | Fatmanur Güler | Rol C | float8.py dosyası oluşturuldu, işaret, üs ve mantissa bitlerini ayıran başlangıç fonksiyonu yazıldı | 1 saat | https://github.com/Eylulgun0/vole-simulator/commit/b465925 |
