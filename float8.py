@@ -4,4 +4,10 @@ def decode (value):
     mantissa=(value&15)
     return sign,exponent,mantissa 
 
-print(decode(sayi))
+
+def encode (sign,exponent,mantissa):
+    exponent=exponent+4
+    sign=sign<<7
+    exponent=exponent<<4
+    return sign | exponent | mantissa
+
