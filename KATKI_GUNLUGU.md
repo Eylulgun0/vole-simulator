@@ -5,3 +5,4 @@
 | 9 Aralık | Eylül Gün | Rol B | Depo açıldı, ekip davet edildi, çalışma planı oluşturuldu | 1 saat | - |
 | 9 Aralık | Eylül Gün | Rol B | 'cpu.py iskeleti | 30 dakika | https://github.com/Eylulgun0/vole-simulator/commit/bb3cfcff340fd6614b34fdea9a61f95a6b53de9c |
 | 9 Aralık | Fatmanur Güler | Rol C | float8.py dosyası oluşturuldu, işaret, üs ve mantissa bitlerini ayıran başlangıç fonksiyonu yazıldı | 1 saat | https://github.com/Eylulgun0/vole-simulator/commit/b465925 |
+| 10 Aralık | Fatmanur Güler | Rol C | Float8 encode yardımcı fonksiyonu yazıldı ve çalıştırılarak kontrol edildi | 30 dakika | https://github.com/Eylulgun0/vole-simulator/commit/a3941a4 |
