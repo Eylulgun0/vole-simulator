@@ -1,4 +1,10 @@
 # Katkı Günlüğü
 | Tarih | Üye | Rol | Yapılan İş | Süre | Commit |
 | --- | --- | --- | --- | --- | --- |
-| 9 Aralık | Hayrunnisa Aris | Rol A | 'memory.py' ve 'vole.py' iskeleti | 1 saat| https://github.com/Eylulgun0/vole-simulator/commit/1bdeac4929ea22ac1db09c8045bb577fb39c01a8 |
+| 9 Aralık | Hayrunnisa Aris | Rol A | 'memory.py' ve 'vole.py' iskeleti, katkı günlüğü eklendi | 1 saat| https://github.com/Eylulgun0/vole-simulator/commit/1bdeac4929ea22ac1db09c8045bb577fb39c01a8 |
+| 9 Aralık | Eylül Gün | Rol B | Depo açıldı, ekip davet edildi, çalışma planı oluşturuldu | 1 saat | - |
+| 9 Aralık | Eylül Gün | Rol B | 'cpu.py iskeleti | 30 dakika | https://github.com/Eylulgun0/vole-simulator/commit/bb3cfcff340fd6614b34fdea9a61f95a6b53de9c |
+| 9 Aralık | Fatmanur Güler | Rol C | float8.py dosyası oluşturuldu, işaret, üs ve mantissa bitlerini ayıran başlangıç fonksiyonu yazıldı | 1 saat | https://github.com/Eylulgun0/vole-simulator/commit/b465925 |
+| 10 Aralık | Fatmanur Güler | Rol C | Float8 encode yardımcı fonksiyonu yazıldı ve çalıştırılarak kontrol edildi | 30 dakika | https://github.com/Eylulgun0/vole-simulator/commit/a3941a4 |
+| 10 Aralık | Hayrunnisa Aris | Rol A | 'memory.py': 256 baytlık bellek, adres kontrolü, 'read'/'write' | 45 dk | https://github.com/Eylulgun0/vole-simulator/commit/d10c44f8d10a69926e0a076789990878052ceb96 |
+| 11 Aralık | Hayrunnisa Aris | Rol A | 'memory.py': 'load_file' ve 'changed_cells' eklendi, test edildi | 1 saat 15 dk | https://github.com/Eylulgun0/vole-simulator/commit/18392db0032343738b35eae2ca29cbd65ed179c7 |
