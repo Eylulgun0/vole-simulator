@@ -12,7 +12,32 @@ class CPU:
         self.outputs = []
         self.trace = []
 
+    def fetch(self, memory):
+        ust = memory[self.pc]
+        alt = memory[(self.pc + 1) % 256]
+        self.ir = (ust << 8) | alt
+        self.pc = (self.pc + 2) % 256
+    
+
+
 if __name__== "__main__":
     c = CPU()
-    print(c.registers)
+    memory = [0] * 256
+    memory[0] = 0x20
+    memory[1] = 0x05
+    memory[2] = 0x21
+    memory[3] = 0x07
+    memory[4] = 0x52
+    memory[5] = 0x01
+    memory[6] = 0x32
+    memory[7] = 0x80
+    memory[8] = 0xF2
+    memory[9] = 0x01
+    memory[10] = 0xC0
+    memory[11] = 0X00
+    c.fetch(memory)
+    print(f"{c.ir:04X}")
+    print(c.pc)
+    c.fetch(memory)
+    print(f"{c.ir:04X}")
     print(c.pc)
