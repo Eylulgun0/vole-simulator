@@ -51,5 +51,9 @@ class Memory:
                 if self.cells[addr] !=self.initial_cells[addr]:
                     changes.append((addr, self.cells[addr]))
             return changes
+    def __getitem__(self,addr):
+        return self.read(addr)
+    def __setitem__(self, addr,value):
+        self.write(addr, value )
                          
            
