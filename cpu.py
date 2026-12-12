@@ -13,9 +13,9 @@ class CPU:
         self.trace = []
 
     def fetch(self, memory):
-        ust = memory[self.pc]
-        alt = memory[(self.pc + 1) % 256]
-        self.ir = (ust << 8) | alt
+        high= memory[self.pc]
+        low = memory[(self.pc + 1) % 256]
+        self.ir = (high << 8) | low
         self.pc = (self.pc + 2) % 256
 
     def decode(self):
@@ -24,7 +24,32 @@ class CPU:
         s = (self.ir >> 4) & 0xF
         t = self.ir & 0xF
         return op, r, s, t 
-    
+
+    def step(self, memory):
+        address = self.pc
+        self.fetch(memory)
+        op, r, s, t = self.decode()
+        self.step_count += 1
+        if op == 0xC:
+            self.halted = True
+            self.halt_reason = "HALT"
+            self.halt_address = address
+        elif op == 0x0:
+            self.halted = True
+            self.halt_reason = "INVALID INSTRUCTION"
+            self.halt_address = address
+        else:
+            pass
+
+    def run(self, memory):
+        while not self.halted and self.step_count < 1000:
+            self.step(memory)
+        if not self.halted:
+            self.halted = True
+            self.halt_reason = "STEP LIMIT REACHED"
+            self.halt_address = self.pc
+
+            
 if __name__== "__main__":
     c = CPU()
     memory = [0] * 256
@@ -40,13 +65,6 @@ if __name__== "__main__":
     memory[9] = 0x01
     memory[10] = 0xC0
     memory[11] = 0X00
-    c.fetch(memory)
-    print(f"{c.ir:04X}")
-    print(c.pc)
-    op, r, s, t = c.decode()
-    print(op, r, s, t)
-    c.fetch(memory)
-    print(f"{c.ir:04X}")
-    print(c.pc)
-    op, r, s, t = c.decode()
-    print(op, r, s, t)
+
+c.run(memory)
+print(c.halt_reason, f"{c.halt_address:02X}", c.step_count)  
