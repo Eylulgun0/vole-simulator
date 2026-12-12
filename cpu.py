@@ -17,9 +17,14 @@ class CPU:
         alt = memory[(self.pc + 1) % 256]
         self.ir = (ust << 8) | alt
         self.pc = (self.pc + 2) % 256
+
+    def decode(self):
+        op = (self.ir >> 12) & 0xF
+        r = (self.ir >> 8) & 0xF
+        s = (self.ir >> 4) & 0xF
+        t = self.ir & 0xF
+        return op, r, s, t 
     
-
-
 if __name__== "__main__":
     c = CPU()
     memory = [0] * 256
@@ -38,6 +43,10 @@ if __name__== "__main__":
     c.fetch(memory)
     print(f"{c.ir:04X}")
     print(c.pc)
+    op, r, s, t = c.decode()
+    print(op, r, s, t)
     c.fetch(memory)
     print(f"{c.ir:04X}")
     print(c.pc)
+    op, r, s, t = c.decode()
+    print(op, r, s, t)
