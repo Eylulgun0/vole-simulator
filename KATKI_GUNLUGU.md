@@ -10,3 +10,4 @@
 | 11 Aralık | Hayrunnisa Aris | Rol A | 'memory.py': 'load_file' ve 'changed_cells' eklendi, test edildi | 1 saat 15 dk | https://github.com/Eylulgun0/vole-simulator/commit/18392db0032343738b35eae2ca29cbd65ed179c7 |
 | 11 Aralık | Fatmanur Güler | Rol C | Float8 üs hizalama, mantissa kaydırma, hassasiyet koruma ve işaretli toplama alıştırmaları yapıldı. Farklı işaret kombinasyonları kontrol edildi. | 2 saat | - |
 | 11 Aralık | Eylül Gün | Rol B | 'cpu.py' CPU sınıfı (yazmaçlar, PC, IR, başlangıç durumu) | 1 saat 30 dakika | https://github.com/Eylulgun0/vole-simulator/commit/2b59c6638181a561b60ced89fd2c37b4b48415cb |
+| 12 Aralık | Fatmanur Güler | Rol C | Float8 toplama fonksiyonu, normalizasyon, truncation, overflow ve underflow işlemleri geliştirildi. Yedi öğrenme amaçlı kontrol başarıyla gerçekleştirildi. | 4 saat | https://github.com/Eylulgun0/vole-simulator/commit/96133ee |
