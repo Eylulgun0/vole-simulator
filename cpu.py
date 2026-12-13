@@ -11,6 +11,7 @@ class CPU:
         self.halt_address = 0
         self.outputs = []
         self.trace = []
+        self.overflow = False
 
     def fetch(self, memory):
         high= memory[self.pc]
@@ -63,11 +64,21 @@ def op_and(cpu, memory, r, s, t):
 def op_xor(cpu, memory, r, s, t):
     cpu.registers[r] = cpu.registers[s] ^ cpu.registers[t]
 
+def op_add_int(cpu, memory, r, s, t):
+    a = cpu.registers[s]
+    b = cpu.registers[t]
+    result = (a + b) % 256
+    cpu.registers[r] = result
+    sign_a = (a >> 7) & 1
+    sign_b = (b >> 7) & 1 
+    sign_r = (result >> 7) & 1
+    cpu.overflow = (sign_a == sign_b) and (sign_r != sign_a)
 OPCODES = {
     0x4: op_move,
     0x7: op_or,
     0x8: op_and,
     0x9: op_xor,
+    0x5: op_add_int,
 }  
 
             
@@ -95,17 +106,27 @@ if __name__== "__main__":
     # memory[5] = 0x00
     # c.registers[0] = 0x5A
 
-    c.registers[1] = 0x3C
-    c.registers[2] = 0x0F
-    memory[0] = 0x70
-    memory[1] = 0x12
-    memory[2] = 0x83
+    # c.registers[1] = 0x3C
+    # c.registers[2] = 0x0F
+    # memory[0] = 0x70
+    # memory[1] = 0x12
+    # memory[2] = 0x83
+    # memory[3] = 0x12
+    # memory[4] = 0x94
+    # memory[5] = 0x12
+    # memory[6] = 0xC0
+    # memory[7] = 0x00
+
+    c.registers[1] = 0x7F
+    c.registers[2] = 0x01
+    c.registers[3] = 0x05
+    c.registers[4] = 0x07
+    memory[0] = 0x55
+    memory[1] = 0x34
+    memory[2] = 0x50
     memory[3] = 0x12
-    memory[4] = 0x94
-    memory[5] = 0x12
-    memory[6] = 0xC0
-    memory[7] = 0x00
+    memory[4] = 0xC0
+    memory[5] = 0x00
 
     c.run(memory)
-    print(c.halt_reason, f"{c.halt_address:02X}", c.step_count,
-          f"{c.registers[0]:02X}", f"{c.registers[3]:02X}", f"{c.registers[4]:02X}")
+    print(c.halt_reason, f"{c.registers[5]:02X}", f"{c.registers[0]:02X}", c.overflow)
