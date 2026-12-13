@@ -66,5 +66,5 @@ if __name__== "__main__":
     memory[10] = 0xC0
     memory[11] = 0X00
 
-c.run(memory)
-print(c.halt_reason, f"{c.halt_address:02X}", c.step_count)  
+    c.run(memory)
+    print(c.halt_reason, f"{c.halt_address:02X}", c.step_count)  
