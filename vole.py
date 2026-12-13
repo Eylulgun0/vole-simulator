@@ -1,7 +1,8 @@
 # Vole CLI ve cikti modulu iskeleti
 import argparse
 from memory import Memory
-#from cpu import CPU
+from float8 import decode
+from cpu import CPU, OPCODES
 
 def fmt_hex(val , digits=2):
     return f"{val:0{digits}X}"
@@ -35,6 +36,12 @@ def op_output(cpu, memory, r,s, t):
         cpu.outputs.append(str(signed_val))
     elif mode == 0x02:
         cpu.outputs.append(chr(val))
+    elif mode == 0x03: 
+        sign, exponent, mantissa = decode(val)
+        fval = ((-1) ** sign)*(mantissa/16) *(2**exponent)
+        if fval == 0:
+            fval=0.0
+        cpu.outputs.append(str(fval))
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Vole Makinesi Simulatoru")
@@ -42,3 +49,43 @@ def parse_args():
     parser.add_argument("--start",default="00", help="Baslangic adresi (hex)")
     parser.add_argument("--trace", action="store_true", help="Adim adim  izleme")
     return parser.parse_args()
+def register_opcodes():
+    OPCODES[0x1]= op_load_mem
+    OPCODES[0x2]= op_load_imm
+    OPCODES[0x3]= op_store
+    OPCODES[0xD]= op_jump_gt
+    OPCODES[0xE]=op_jump_lt
+    OPCODES[0xF]=op_output
+def main():
+    args=parse_args()
+    mem=Memory()
+    errors= mem.load_file(args.program_file)
+    if errors:
+        for err in errors:
+            print(err)
+            return
+    register_opcodes()
+    cpu=CPU()
+    cpu.pc=int(args.start,16)
+    cpu.run(mem)
+    for out in cpu.outputs:
+        print(out)
+    print("\n=== FINAL STATE ===")
+    print(f"PC: {fmt_hex(cpu.pc)} | Steps: {cpu.step_count} | Halt: {cpu.halt_reason} (at{fmt_hex(cpu.halt_address)})")
+    print("Registers:")
+    for i in range(16):
+        end_char="\n" if (i%4==3) else " "
+        print(f"R{i:X}: {fmt_hex(cpu.registers[i])}" , end=end_char)
+
+    changed = mem.changed_cells()
+    print("Changed memory cells:")
+    if not changed:
+        print(" (none)")
+    else:
+        for addr,val in changed:
+            print(f" {fmt_hex(addr)}: {fmt_hex(val)}")
+if __name__ == "__main__":
+    main()
+          
+              
+
