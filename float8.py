@@ -52,3 +52,10 @@ def float8_add(a,b) :
         return 0
     result=result>>7
     return encode (sign,exponent,result)
+def float8_to_value(value):
+    sign,exponent,mantissa=decode(value)
+    mantissa=mantissa/16 #decode fonksiyonundan gelen mantissa tam sayı oluyor  kesirli sayıya çevirmek için 16ya böleriz 1000->8->8/16->0.5
+    result=mantissa*(2**exponent)#exponent;gerçek üsle çarparız 4 çıkarılmış haliyle 
+    if(sign==1):
+        result=-result
+    return result
