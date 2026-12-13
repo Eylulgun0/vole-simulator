@@ -54,8 +54,20 @@ class CPU:
 def op_move(cpu, memory, r, s, t):
     cpu.registers[t] = cpu.registers[s]  
 
+def op_or(cpu, memory, r, s, t):
+    cpu.registers[r] = cpu.registers[s] | cpu.registers[t]
+
+def op_and(cpu, memory, r, s, t):
+    cpu.registers[r] = cpu.registers[s] & cpu.registers[t]
+
+def op_xor(cpu, memory, r, s, t):
+    cpu.registers[r] = cpu.registers[s] ^ cpu.registers[t]
+
 OPCODES = {
     0x4: op_move,
+    0x7: op_or,
+    0x8: op_and,
+    0x9: op_xor,
 }  
 
             
@@ -74,13 +86,26 @@ if __name__== "__main__":
     # memory[9] = 0x01
     # memory[10] = 0xC0
     # memory[11] = 0X00
-    memory[0] = 0x20
-    memory[1] = 0x5A
-    memory[2] = 0x40
-    memory[3] = 0x01
-    memory[4] = 0xC0
-    memory[5] = 0x00
-    c.registers[0] = 0x5A
+
+    # memory[0] = 0x20
+    # memory[1] = 0x5A
+    # memory[2] = 0x40
+    # memory[3] = 0x01
+    # memory[4] = 0xC0
+    # memory[5] = 0x00
+    # c.registers[0] = 0x5A
+
+    c.registers[1] = 0x3C
+    c.registers[2] = 0x0F
+    memory[0] = 0x70
+    memory[1] = 0x12
+    memory[2] = 0x83
+    memory[3] = 0x12
+    memory[4] = 0x94
+    memory[5] = 0x12
+    memory[6] = 0xC0
+    memory[7] = 0x00
 
     c.run(memory)
-    print(c.halt_reason, f"{c.halt_address:02X}", c.step_count, f"{c.registers[1]:02X}")  
+    print(c.halt_reason, f"{c.halt_address:02X}", c.step_count,
+          f"{c.registers[0]:02X}", f"{c.registers[3]:02X}", f"{c.registers[4]:02X}")
