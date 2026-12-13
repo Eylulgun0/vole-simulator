@@ -73,12 +73,18 @@ def op_add_int(cpu, memory, r, s, t):
     sign_b = (b >> 7) & 1 
     sign_r = (result >> 7) & 1
     cpu.overflow = (sign_a == sign_b) and (sign_r != sign_a)
+def op_jump(cpu, memory, r, s, t):
+    xy = (s << 4) | t
+    if cpu.registers[r] == cpu.registers[0]:
+        cpu.pc = xy
+
 OPCODES = {
     0x4: op_move,
     0x7: op_or,
     0x8: op_and,
     0x9: op_xor,
     0x5: op_add_int,
+    0xB: op_jump,
 }  
 
             
@@ -97,7 +103,8 @@ if __name__== "__main__":
     # memory[9] = 0x01
     # memory[10] = 0xC0
     # memory[11] = 0X00
-
+    
+    # MOVE testi (4): R0'ı R1'e kopyala 
     # memory[0] = 0x20
     # memory[1] = 0x5A
     # memory[2] = 0x40
@@ -106,6 +113,7 @@ if __name__== "__main__":
     # memory[5] = 0x00
     # c.registers[0] = 0x5A
 
+     # OR / AND / XOR testi (7, 8, 9) 
     # c.registers[1] = 0x3C
     # c.registers[2] = 0x0F
     # memory[0] = 0x70
@@ -117,16 +125,27 @@ if __name__== "__main__":
     # memory[6] = 0xC0
     # memory[7] = 0x00
 
-    c.registers[1] = 0x7F
-    c.registers[2] = 0x01
-    c.registers[3] = 0x05
-    c.registers[4] = 0x07
-    memory[0] = 0x55
-    memory[1] = 0x34
-    memory[2] = 0x50
-    memory[3] = 0x12
-    memory[4] = 0xC0
-    memory[5] = 0x00
+     #ADD testi
+    # c.registers[1] = 0x7F
+    # c.registers[2] = 0x01
+    # c.registers[3] = 0x05
+    # c.registers[4] = 0x07
+    # memory[0] = 0x55
+    # memory[1] = 0x34
+    # memory[2] = 0x50
+    # memory[3] = 0x12
+    # memory[4] = 0xC0
+    # memory[5] = 0x00
+
+     # JUMP testi
+    c.registers[0] = 0x05
+    c.registers[1] = 0x05
+    memory[0] = 0xB1
+    memory[1] = 0x06
+    memory[2] = 0xC0
+    memory[3] = 0x00
+    memory[6] = 0xC0
+    memory[7] = 0x00
 
     c.run(memory)
-    print(c.halt_reason, f"{c.registers[5]:02X}", f"{c.registers[0]:02X}", c.overflow)
+    print(c.halt_reason, f"{c.halt_address:02X}", c.step_count)
