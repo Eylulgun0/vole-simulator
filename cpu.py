@@ -34,6 +34,8 @@ class CPU:
             self.halted = True
             self.halt_reason = "HALT"
             self.halt_address = address
+        elif op in OPCODES:
+            OPCODES[op](self, memory, r, s, t)
         elif op == 0x0:
             self.halted = True
             self.halt_reason = "INVALID INSTRUCTION"
@@ -49,22 +51,36 @@ class CPU:
             self.halt_reason = "STEP LIMIT REACHED"
             self.halt_address = self.pc
 
+def op_move(cpu, memory, r, s, t):
+    cpu.registers[t] = cpu.registers[s]  
+
+OPCODES = {
+    0x4: op_move,
+}  
+
             
 if __name__== "__main__":
     c = CPU()
     memory = [0] * 256
+    # memory[0] = 0x20
+    # memory[1] = 0x05
+    # memory[2] = 0x21
+    # memory[3] = 0x07
+    # memory[4] = 0x52
+    # memory[5] = 0x01
+    # memory[6] = 0x32
+    # memory[7] = 0x80
+    # memory[8] = 0xF2
+    # memory[9] = 0x01
+    # memory[10] = 0xC0
+    # memory[11] = 0X00
     memory[0] = 0x20
-    memory[1] = 0x05
-    memory[2] = 0x21
-    memory[3] = 0x07
-    memory[4] = 0x52
-    memory[5] = 0x01
-    memory[6] = 0x32
-    memory[7] = 0x80
-    memory[8] = 0xF2
-    memory[9] = 0x01
-    memory[10] = 0xC0
-    memory[11] = 0X00
+    memory[1] = 0x5A
+    memory[2] = 0x40
+    memory[3] = 0x01
+    memory[4] = 0xC0
+    memory[5] = 0x00
+    c.registers[0] = 0x5A
 
     c.run(memory)
-    print(c.halt_reason, f"{c.halt_address:02X}", c.step_count)  
+    print(c.halt_reason, f"{c.halt_address:02X}", c.step_count, f"{c.registers[1]:02X}")  
