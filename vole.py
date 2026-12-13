@@ -1,7 +1,7 @@
 # Vole CLI ve cikti modulu iskeleti
 import argparse
 from memory import Memory
-from float8 import decode
+from float8 import float8_to_value
 from cpu import CPU, OPCODES
 
 def fmt_hex(val , digits=2):
@@ -37,11 +37,7 @@ def op_output(cpu, memory, r,s, t):
     elif mode == 0x02:
         cpu.outputs.append(chr(val))
     elif mode == 0x03: 
-        sign, exponent, mantissa = decode(val)
-        fval = ((-1) ** sign)*(mantissa/16) *(2**exponent)
-        if fval == 0:
-            fval=0.0
-        cpu.outputs.append(str(fval))
+        cpu.outputs.append(str(float8_to_value(val)))
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Vole Makinesi Simulatoru")
