@@ -19,11 +19,11 @@ def op_store(cpu, memory, r, s, t):
     memory.write(addr, cpu.registers[r])
 
 def op_indirect_load(cpu, memory, r, s, t):
-    addr = cpu.registers[t]
+    addr = cpu.registers[s]
     cpu.registers[r] = memory.read(addr)
 
 def op_indirect_store(cpu, memory, r, s, t):
-    addr = cpu.registers[t]
+    addr = cpu.registers[s]
     memory.write(addr, cpu.registers[r])
 
 def op_output(cpu, memory, r,s, t):
@@ -64,7 +64,11 @@ def main():
         return
     register_opcodes()
     cpu=CPU()
-    cpu.pc=int(args.start,16)
+    start_str = args.start.strip()
+    if len(start_str) !=2 or not all(ch in "0123456789abcdefABCDEF" for ch in start_str):
+        print(f"Hata: Gecersiz --start adresi: '{args.start}' (00-FF arasi 2 basamakli hex olmali)")
+        return
+    cpu.pc = int(start_str,16)
     cpu.run(mem)
     if cpu.outputs:
         print("OUTPUT:")

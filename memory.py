@@ -52,10 +52,14 @@ class Memory:
                             raise ValueError(f"Gecersiz hex deger: {val_str}")
                         self.write(addr, int(val_str[:2], 16))
                         self.write(addr + 1, int(val_str[2:], 16))
+                    else:
+                        raise ValueError(f"Gecersiz deger uzunlugu: {val_str}")
                 except ValueError as e:
                     errors.append(f"satir {line_num}: {e}")
         except FileNotFoundError:
                     errors.append(f"Dosya bulunamadi: {filename}")
+        except OSError as e:
+            errors.append(f"Dosya okuma hatasi: {e}")
         if errors:
                     self.cells = [0]*256
                     self.initial_cells = self.cells.copy()
