@@ -57,43 +57,35 @@ def main():
     mem=Memory()
     errors= mem.load_file(args.program_file)
     if errors:
+        print("LOAD ERRORS:")
         for err in errors:
             print(err)
+        print(f"{len(errors)} error(s) found. Program not run.")
         return
     register_opcodes()
     cpu=CPU()
     cpu.pc=int(args.start,16)
-    trace_lines = []
+    cpu.run(mem)
+    if cpu.outputs:
+        print("OUTPUT:")
+        for out in cpu.outputs:
+            print(f"  {out}")
     if args.trace:
-        while not cpu.halted and cpu.step_count < 1000:
-            prev_pc = cpu.pc
-            cpu.step(mem)
-            regs = " ".join(f"R{i:X}:{fmt_hex(cpu.registers[i])}" for i in range(16))
-            trace_lines.append(f"[STEP{cpu.step_count}] PC={fmt_hex(prev_pc)} IR={fmt_hex(cpu.ir,4)} | {regs}")
-        if not cpu.halted:
-            cpu.halted = True
-            cpu.halt_reason= "STEP LIMIT REACHED"
-            cpu.halt_address= cpu.pc
-    else:
-        cpu.run(mem)
-    for out in cpu.outputs:
-        print(out)
-    for line in trace_lines:
-        print(line)
-    print("\n=== FINAL STATE ===")
-    print(f"PC: {fmt_hex(cpu.pc)} | Steps: {cpu.step_count} | Halt: {cpu.halt_reason} (at {fmt_hex(cpu.halt_address)})")
-    print("Registers:")
+        print("TRACE:")
+        print("  STEP  PC  IR    INSTRUCTION            EFFECT")
+        for line in cpu.trace:
+            print(line)
+    print("FINAL STATE:")
+    print(f"{cpu.halt_reason} at PC={fmt_hex(cpu.pc)} after {cpu.step_count} steps")
     for i in range(16):
-        end_char="\n" if (i%4==3) else " "
-        print(f"R{i:X}: {fmt_hex(cpu.registers[i])}" , end=end_char)
-
+        end_char= "\n" if (i%8==7) else " "
+        print(f"R{i:X}={fmt_hex(cpu.registers[i])}", end=end_char)
     changed = mem.changed_cells()
-    print("Changed memory cells:")
     if not changed:
-        print(" (none)")
+        print("Changed memory: none")
     else:
-        for addr,val in changed:
-            print(f" {fmt_hex(addr)}: {fmt_hex(val)}")
+        parts= [f"[{fmt_hex(addr)}]={fmt_hex(val)}" for addr,val in changed]
+        print("Changed memory: " +" ".join(parts))
 if __name__ == "__main__":
     main()
 
