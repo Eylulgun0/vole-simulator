@@ -18,19 +18,19 @@ def op_store(cpu, memory, r, s, t):
     addr = (s << 4) | t
     memory.write(addr, cpu.registers[r])
 
-def op_jump_gt( cpu, memory, r, s, t):
-    if cpu.registers[r] > cpu.registers[0]:
-        cpu.pc = (s << 4) | t
+def op_indirect_load(cpu, memory, r, s, t):
+    addr = cpu.registers[t]
+    cpu.registers[r] = memory.read(addr)
 
-def op_jump_lt(cpu, memory, r, s, t):
-    if cpu.registers[r] < cpu.registers[0]:
-        cpu.pc = (s << 4) | t
+def op_indirect_store(cpu, memory, r, s, t):
+    addr = cpu.registers[t]
+    memory.write(addr, cpu.registers[r])
 
 def op_output(cpu, memory, r,s, t):
     mode = (s << 4) | t
     val = cpu.registers[r]
     if mode == 0x00:
-        cpu.outputs.append(str(val))
+        cpu.outputs.append(fmt_hex(val))
     elif mode == 0x01:
         signed_val = val - 256 if val >= 128 else val
         cpu.outputs.append(str(signed_val))
@@ -49,8 +49,8 @@ def register_opcodes():
     OPCODES[0x1]= op_load_mem
     OPCODES[0x2]= op_load_imm
     OPCODES[0x3]= op_store
-    OPCODES[0xD]= op_jump_gt
-    OPCODES[0xE]=op_jump_lt
+    OPCODES[0xD]= op_indirect_load
+    OPCODES[0xE]=op_indirect_store
     OPCODES[0xF]=op_output
 def main():
     args=parse_args()
@@ -59,7 +59,7 @@ def main():
     if errors:
         for err in errors:
             print(err)
-            return
+        return
     register_opcodes()
     cpu=CPU()
     cpu.pc=int(args.start,16)
@@ -78,7 +78,7 @@ def main():
     for out in cpu.outputs:
         print(out)
     print("\n=== FINAL STATE ===")
-    print(f"PC: {fmt_hex(cpu.pc)} | Steps: {cpu.step_count} | Halt: {cpu.halt_reason} (at{fmt_hex(cpu.halt_address)})")
+    print(f"PC: {fmt_hex(cpu.pc)} | Steps: {cpu.step_count} | Halt: {cpu.halt_reason} (at {fmt_hex(cpu.halt_address)})")
     print("Registers:")
     for i in range(16):
         end_char="\n" if (i%4==3) else " "
