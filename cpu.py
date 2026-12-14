@@ -1,5 +1,6 @@
 # CPU çekirdeği: yazmaçlar, PC, IR, getir-çöz-yürüt döngüsü
 
+from float8 import float8_add
 class CPU:
     def __init__(self):
         self.registers = [0] * 16
@@ -85,6 +86,14 @@ def op_rotate(cpu, memory, r, s, t):
         value = (value >> 1) | (bit <<7)
     cpu.registers[r] = value
 
+def op_add_float(cpu, memory, r, s, t):
+    try:
+        cpu.registers[r] = float8_add(cpu.registers[s], cpu.registers[t])
+    except ValueError:
+        cpu.halted = True
+        cpu.halt_reason = "FLOAT OVERFLOW"
+        cpu.halt_address = (cpu.pc - 2 ) % 256
+
 OPCODES = {
     0x4: op_move,
     0x7: op_or,
@@ -93,6 +102,7 @@ OPCODES = {
     0x5: op_add_int,
     0xB: op_jump,
     0xA: op_rotate,
+    0x6: op_add_float,
 
 }  
 
@@ -157,14 +167,25 @@ if __name__== "__main__":
     # memory[7] = 0x00
 
     # ROTATE testi (A): 96 üç kez → D2, 01 bir kez → 80 
-    c.registers[1] = 0x96
-    c.registers[2] = 0x01
-    memory[0] = 0xA1
-    memory[1] = 0x03
-    memory[2] = 0xA2
-    memory[3] = 0x01
+    # c.registers[1] = 0x96
+    # c.registers[2] = 0x01
+    # memory[0] = 0xA1
+    # memory[1] = 0x03
+    # memory[2] = 0xA2
+    # memory[3] = 0x01
+    # memory[4] = 0xC0
+    # memory[5] = 0x00
+
+    #FLOAT testi (6): 2½ + ⅛ = 2½, sonra 7.5 + 7.5 → FLOAT OVERFLOW 
+    c.registers[1] = 0x6A
+    c.registers[2] = 0x28
+    c.registers[4] = 0x7F
+    memory[0] = 0x60
+    memory[1] = 0x12
+    memory[2] = 0x63
+    memory[3] = 0x44
     memory[4] = 0xC0
     memory[5] = 0x00
 
     c.run(memory)
-    print(c.halt_reason, f"{c.halt_address:02X}", c.step_count, f"{c.registers[1]:02X}", f"{c.registers[2]:02X}")
+    print(c.halt_reason, f"{c.halt_address:02X}", c.step_count, f"{c.registers[0]:02X}")
