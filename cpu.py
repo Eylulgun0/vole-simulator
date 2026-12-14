@@ -94,6 +94,45 @@ def op_add_float(cpu, memory, r, s, t):
         cpu.halt_reason = "FLOAT OVERFLOW"
         cpu.halt_address = (cpu.pc - 2 ) % 256
 
+def disassemble(op, r, s, t):
+    xy = (s << 4) | t
+    if op == 0x1:
+        return f"LOAD R{r:X} <- [{xy:02X}]"
+    elif op == 0x2:
+        return f"LOAD R{r:X} <- {xy:02X}"
+    elif op == 0x3:
+        return f"STORE [{xy:02X}] <- R{r:X}"
+    elif op == 0x4:
+        return f"MOVE R{t:X} <- R{s:X}"
+    elif op == 0x5:
+        return f"ADD R{r:X} <- R{s:X} + R{t:X}"
+    elif op == 0x6:
+        return f"ADDF R{r:X} <- R{s:X} + R{t:X}"
+    elif op == 0x7:
+        return f"OR R{r:X} <- R{s:X} | R{t:X}"
+    elif op == 0x8:
+        return f"AND R{r:X} <- R{s:X} & R{t:X}"
+    elif op == 0x9:
+        return f"XOR R{r:X} <- R{s:X} ^ R{t:X}"
+    elif op == 0xA:
+        return f"ROT R{r:X} {t}"
+    elif op == 0xB:
+        if r == 0:
+            return f"JUMP {xy:02X}"
+        return f"JUMP {xy:02X} if R{r:X} = R0"
+    elif op == 0xC:
+        return "HALT"
+    elif op == 0xD:
+        return f"LOAD R{r:X} <- [R{t:X}]"
+    elif op == 0xE:
+        return f"STORE [R{t:X}] <- R{r:X}"
+    elif op == 0xF:
+        modes = ["hex", "signed", "char", "float"]
+        if t <= 3:
+            return f"OUT R{r:X} as {modes[t]}"
+        return f"OUT R{r:X} as ?"
+    else:
+        return "INVALID"
 OPCODES = {
     0x4: op_move,
     0x7: op_or,
