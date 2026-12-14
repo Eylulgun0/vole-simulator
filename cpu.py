@@ -1,4 +1,10 @@
-# CPU çekirdeği: yazmaçlar, PC, IR, getir-çöz-yürüt döngüsü
+# cpu.py - Vole makinesi simülatörünün CPU çekirdeği
+# Sorumlu: Eylül Gün (Rol B)
+#
+# 16 yazmacı, PC'yi ve IR'yi tutar; getir-çöz-yürüt döngüsünü çalıştırır.
+# Komutlar: 4, 5, 7, 8, 9, A, B, C. 6 komutu C'nin float8_add fonksiyonunu çağırır,
+# 1, 2, 3, D, E, F komutları A tarafından vole.py içinde OPCODES'a eklenir.
+# Her adım için --trace satırını (ters çevrilmiş komut ve EFFECT) üretir.
 
 from float8 import float8_add
 class CPU:
@@ -14,19 +20,22 @@ class CPU:
         self.trace = []
         self.overflow = False
 
+    # PC'deki iki baytı IR'ye alıp PC'yi 2 artırdığı
     def fetch(self, memory):
-        high= memory[self.pc]
+        high = memory[self.pc]
         low = memory[(self.pc + 1) % 256]
         self.ir = (high << 8) | low
         self.pc = (self.pc + 2) % 256
 
+    # IR'yi dört onaltılık basamağa ayırdığı
     def decode(self):
         op = (self.ir >> 12) & 0xF
         r = (self.ir >> 8) & 0xF
         s = (self.ir >> 4) & 0xF
         t = self.ir & 0xF
         return op, r, s, t 
-
+    
+    # bir komutu çalıştırıp iz satırını oluşturduğu
     def step(self, memory):
         address = self.pc
         self.fetch(memory)
@@ -67,6 +76,7 @@ class CPU:
         line = f"  {self.step_count:>4} {address:02X} {self.ir:04X}  {text:<23}{effect}"
         self.trace.append(line.rstrip())
 
+    # durana kadar ya da 1000 adıma kadar döndüğü
     def run(self, memory):
         while not self.halted and self.step_count < 1000:
             self.step(memory)
@@ -87,6 +97,7 @@ def op_and(cpu, memory, r, s, t):
 def op_xor(cpu, memory, r, s, t):
     cpu.registers[r] = cpu.registers[s] ^ cpu.registers[t]
 
+# taşma kuralı (aynı işaretli iki sayı, farklı işaretli sonuç)
 def op_add_int(cpu, memory, r, s, t):
     a = cpu.registers[s]
     b = cpu.registers[t]
@@ -108,6 +119,7 @@ def op_rotate(cpu, memory, r, s, t):
         value = (value >> 1) | (bit <<7)
     cpu.registers[r] = value
 
+# C'nin float8_add'ini çağırıp taşmada durdurduğu
 def op_add_float(cpu, memory, r, s, t):
     try:
         cpu.registers[r] = float8_add(cpu.registers[s], cpu.registers[t])
@@ -116,6 +128,7 @@ def op_add_float(cpu, memory, r, s, t):
         cpu.halt_reason = "FLOAT OVERFLOW"
         cpu.halt_address = (cpu.pc - 2 ) % 256
 
+# komutu iz için metne çevirdiği
 def disassemble(op, r, s, t):
     xy = (s << 4) | t
     if op == 0x1:
@@ -155,6 +168,8 @@ def disassemble(op, r, s, t):
         return f"OUT R{r:X} as ?"
     else:
         return "INVALID"
+    
+# işlem kodunu fonksiyonla eşleştirdiği, A'nın komutlarının vole.py'de eklendiği
 OPCODES = {
     0x4: op_move,
     0x7: op_or,
@@ -164,89 +179,5 @@ OPCODES = {
     0xB: op_jump,
     0xA: op_rotate,
     0x6: op_add_float,
-
 }  
 
-            
-if __name__== "__main__":
-    c = CPU()
-    memory = [0] * 256
-    # memory[0] = 0x20
-    # memory[1] = 0x05
-    # memory[2] = 0x21
-    # memory[3] = 0x07
-    # memory[4] = 0x52
-    # memory[5] = 0x01
-    # memory[6] = 0x32
-    # memory[7] = 0x80
-    # memory[8] = 0xF2
-    # memory[9] = 0x01
-    # memory[10] = 0xC0
-    # memory[11] = 0X00
-    
-    # MOVE testi (4): R0'ı R1'e kopyala 
-    # memory[0] = 0x20
-    # memory[1] = 0x5A
-    # memory[2] = 0x40
-    # memory[3] = 0x01
-    # memory[4] = 0xC0
-    # memory[5] = 0x00
-    # c.registers[0] = 0x5A
-
-     # OR / AND / XOR testi (7, 8, 9) 
-    # c.registers[1] = 0x3C
-    # c.registers[2] = 0x0F
-    # memory[0] = 0x70
-    # memory[1] = 0x12
-    # memory[2] = 0x83
-    # memory[3] = 0x12
-    # memory[4] = 0x94
-    # memory[5] = 0x12
-    # memory[6] = 0xC0
-    # memory[7] = 0x00
-
-     #ADD testi
-    # c.registers[1] = 0x7F
-    # c.registers[2] = 0x01
-    # c.registers[3] = 0x05
-    # c.registers[4] = 0x07
-    # memory[0] = 0x55
-    # memory[1] = 0x34
-    # memory[2] = 0x50
-    # memory[3] = 0x12
-    # memory[4] = 0xC0
-    # memory[5] = 0x00
-
-     # JUMP testi
-    # c.registers[0] = 0x05
-    # c.registers[1] = 0x05
-    # memory[0] = 0xB1
-    # memory[1] = 0x06
-    # memory[2] = 0xC0
-    # memory[3] = 0x00
-    # memory[6] = 0xC0
-    # memory[7] = 0x00
-
-    # ROTATE testi (A): 96 üç kez → D2, 01 bir kez → 80 
-    # c.registers[1] = 0x96
-    # c.registers[2] = 0x01
-    # memory[0] = 0xA1
-    # memory[1] = 0x03
-    # memory[2] = 0xA2
-    # memory[3] = 0x01
-    # memory[4] = 0xC0
-    # memory[5] = 0x00
-
-    #FLOAT testi (6): 2½ + ⅛ = 2½, sonra 7.5 + 7.5 → FLOAT OVERFLOW 
-    c.registers[1] = 0x6A
-    c.registers[2] = 0x28
-    c.registers[4] = 0x7F
-    memory[0] = 0x60
-    memory[1] = 0x12
-    memory[2] = 0x63
-    memory[3] = 0x44
-    memory[4] = 0xC0
-    memory[5] = 0x00
-
-    c.run(memory)
-    print(c.halt_reason, f"{c.halt_address:02X}", c.step_count, f"{c.registers[0]:02X}")
