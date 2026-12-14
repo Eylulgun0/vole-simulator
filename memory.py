@@ -16,33 +16,38 @@ class Memory:
     def load_file(self, filename):
         self.cells=[0] * 256
         errors = []
-        with open(filename, 'r', encoding='utf-8') as f:
-             for line_num, raw_line in enumerate(f, start=1):
-                 line = raw_line.split(';')[0].strip()
-                 if not line:
-                     continue
-                 if ':' not in line:
-                     errors.append(f"Satir {line_num}: ':' eksik")
-                     continue
-                 addr_str, val_str = line.split(':' , 1)
-                 addr_str = addr_str.strip()
-                 val_str= val_str.strip()
+        try:
+            with open(filename, 'r', encoding='utf-8') as f:
+                for line_num, raw_line in enumerate(f, start=1):
+                    line = raw_line.split(';')[0].strip()
+                    if not line:
+                        continue
+                    if ':' not in line:
+                        errors.append(f"Satir {line_num}: ':' eksik")
+                        continue
+                    addr_str, val_str = line.split(':' , 1)
+                    addr_str = addr_str.strip()
+                    val_str= val_str.strip()
 
-                 if len(addr_str) != 2:
-                     errors.append(f"Satir {line_num}: Gecersiz adres uzunlugu")
-                     continue
+                    if len(addr_str) != 2:
+                        errors.append(f"Satir {line_num}: Gecersiz adres uzunlugu")
+                        continue
 
-                 try:
-                     addr= int(addr_str,16)
-                     if len(val_str)==2:
-                         self.write(addr, int(val_str, 16))
-                     elif len(val_str) == 4:
-                         self.write(addr, int(val_str[:2],16))
-                         self.write(addr+1,int(val_str[2:], 16))
-                     else:
-                         errors.append(f"satir {line_num}: Gecersiz deger uzunlugu ")
-                 except ValueError as e:
-                    errors.append(f"Satir{line_num}: {e}")
+                    try:
+                        if addr_str.startswith('-') or val_str.startswith('-'):
+                            raise ValueError("Negatif deger gecersiz")
+                        addr = int(addr_str, 16)
+                        if len(val_str)==2:
+                            self.write(addr, int(val_str, 16))
+                        elif len(val_str) == 4:
+                            self.write(addr, int(val_str[:2],16))
+                            self.write(addr+1,int(val_str[2:], 16))
+                        else:
+                            errors.append(f"satir {line_num}: Gecersiz deger uzunlugu ")
+                    except ValueError as e:
+                        errors.append(f"Satir{line_num}: {e}")
+        except FileNotFoundError:
+            errors.append(f"Dosya bulunamadi: {filename}")
         self.initial_cells= self.cells.copy()
         return errors
     def changed_cells(self):
