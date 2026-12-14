@@ -32,6 +32,11 @@ class CPU:
         self.fetch(memory)
         op, r, s, t = self.decode()
         self.step_count += 1
+        regs_before = self.registers.copy()
+        mem_before = []
+        for i in range(256):
+            mem_before.append(memory[i])
+        outputs_before = len(self.outputs)   
         if op == 0xC:
             self.halted = True
             self.halt_reason = "HALT"
@@ -44,6 +49,23 @@ class CPU:
             self.halt_address = address
         else:
             pass
+        effects = []
+        for i in range(16):
+            if self.registers[i] != regs_before[i]:
+                effects.append(f"R{i:X}={self.registers[i]:02X}")
+        for i in range(256):
+            if memory[i] != mem_before[i]:
+                effects.append(f"[{i:02X}]={memory[i]:02X}")
+        if len(self.outputs) > outputs_before:
+            effects.append(f"output: {self.outputs[-1]}")
+        if op == 0x5 and self.overflow:
+            effects.append("(overflow)")
+        if op == 0xB and self.pc != (address + 2) % 256:
+            effects.append(f"PC={self.pc:02X}")
+        effect = " ".join(effects)
+        text = disassemble(op, r, s, t)
+        line = f"  {self.step_count:>4} {address:02X} {self.ir:04X}  {text:<23}{effect}"
+        self.trace.append(line.rstrip())
 
     def run(self, memory):
         while not self.halted and self.step_count < 1000:
