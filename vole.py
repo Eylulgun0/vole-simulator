@@ -19,11 +19,11 @@ def op_store(cpu, memory, r, s, t):
     memory.write(addr, cpu.registers[r])
 
 def op_indirect_load(cpu, memory, r, s, t):
-    addr = cpu.registers[s]
+    addr = cpu.registers[t]
     cpu.registers[r] = memory.read(addr)
 
 def op_indirect_store(cpu, memory, r, s, t):
-    addr = cpu.registers[s]
+    addr = cpu.registers[t]
     memory.write(addr, cpu.registers[r])
 
 def op_output(cpu, memory, r,s, t):
