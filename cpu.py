@@ -78,6 +78,13 @@ def op_jump(cpu, memory, r, s, t):
     if cpu.registers[r] == cpu.registers[0]:
         cpu.pc = xy
 
+def op_rotate(cpu, memory, r, s, t):
+    value = cpu.registers[r]
+    for i in range(t):
+        bit = value & 1
+        value = (value >> 1) | (bit <<7)
+    cpu.registers[r] = value
+
 OPCODES = {
     0x4: op_move,
     0x7: op_or,
@@ -85,6 +92,8 @@ OPCODES = {
     0x9: op_xor,
     0x5: op_add_int,
     0xB: op_jump,
+    0xA: op_rotate,
+
 }  
 
             
@@ -138,14 +147,24 @@ if __name__== "__main__":
     # memory[5] = 0x00
 
      # JUMP testi
-    c.registers[0] = 0x05
-    c.registers[1] = 0x05
-    memory[0] = 0xB1
-    memory[1] = 0x06
-    memory[2] = 0xC0
-    memory[3] = 0x00
-    memory[6] = 0xC0
-    memory[7] = 0x00
+    # c.registers[0] = 0x05
+    # c.registers[1] = 0x05
+    # memory[0] = 0xB1
+    # memory[1] = 0x06
+    # memory[2] = 0xC0
+    # memory[3] = 0x00
+    # memory[6] = 0xC0
+    # memory[7] = 0x00
+
+    # ROTATE testi (A): 96 üç kez → D2, 01 bir kez → 80 
+    c.registers[1] = 0x96
+    c.registers[2] = 0x01
+    memory[0] = 0xA1
+    memory[1] = 0x03
+    memory[2] = 0xA2
+    memory[3] = 0x01
+    memory[4] = 0xC0
+    memory[5] = 0x00
 
     c.run(memory)
-    print(c.halt_reason, f"{c.halt_address:02X}", c.step_count)
+    print(c.halt_reason, f"{c.halt_address:02X}", c.step_count, f"{c.registers[1]:02X}", f"{c.registers[2]:02X}")
