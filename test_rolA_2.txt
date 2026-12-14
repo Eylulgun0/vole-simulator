@@ -1,0 +1,9 @@
+; Test 2: Dolayli STORE (E), dolayli LOAD (D) ve ASCII/Float8 cikti (F)
+00: 2141
+02: 2230
+04: E102
+06: D302
+08: F302
+0A: 2448
+0C: F403
+0E: C000
