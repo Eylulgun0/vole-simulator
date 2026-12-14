@@ -63,7 +63,18 @@ def main():
     register_opcodes()
     cpu=CPU()
     cpu.pc=int(args.start,16)
-    cpu.run(mem)
+    if args.trace:
+        while not cpu.halted and cpu.step_count < 1000:
+            prev_pc = cpu.pc
+            cpu.step(mem)
+            regs = " ".join(f"R{i:X}:{fmt_hex(cpu.registers[i])}" for i in range(16))
+            print(f"[STEP{cpu.step_count}] PC={fmt_hex(prev_pc)} IR={fmt_hex(cpu.ir,4)} | {regs}")
+        if not cpu.halted:
+            cpu.halted = True
+            cpu.halt_reason= "STEP LIMIT REACHED"
+            cpu.halt_address= cpu.pc
+    else:
+        cpu.run(mem)
     for out in cpu.outputs:
         print(out)
     print("\n=== FINAL STATE ===")
@@ -82,6 +93,5 @@ def main():
             print(f" {fmt_hex(addr)}: {fmt_hex(val)}")
 if __name__ == "__main__":
     main()
-          
-              
+
 
