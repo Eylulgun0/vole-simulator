@@ -27,7 +27,7 @@ def op_indirect_store(cpu, memory, r, s, t):
     memory.write(addr, cpu.registers[r])
 
 def op_output(cpu, memory, r,s, t):
-    mode = (s << 4) | t
+    mode = t
     val = cpu.registers[r]
     if mode == 0x00:
         cpu.outputs.append(fmt_hex(val))
