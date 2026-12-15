@@ -1,15 +1,7 @@
 ; Test 1: Sabit yukleme (2), bellege yazma (3), bellekten okuma (1) ve cikti (F)
-00: 210A
-02: 3120
-04: 1220
-06: F200
-08: F201
+00: 2419
+02: 3440
+04: 1540
+06: F500
+08: F501
 0A: C000
-; OUTPUT:
-; 0A
-; 10
-; FINAL STATE:
-; HALT at PC=0C after 6 steps
-; R0=00 R1=0A R2=0A R3=00 R4=00 R5=00 R6=00 R7=00
-; R8=00 R9=00 RA=00 RB=00 RC=00 RD=00 RE=00 RF=00
-; Changed memory: [20]=0A

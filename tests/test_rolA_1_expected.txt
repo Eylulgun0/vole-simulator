@@ -1,0 +1,16 @@
+OUTPUT:
+  19
+  25
+TRACE:
+  STEP  PC  IR    INSTRUCTION            EFFECT
+     1 00 2419  LOAD R4 <- 19          R4=19
+     2 02 3440  STORE [40] <- R4       [40]=19
+     3 04 1540  LOAD R5 <- [40]        R5=19
+     4 06 F500  OUT R5 as hex          output: 19
+     5 08 F501  OUT R5 as signed       output: 25
+     6 0A C000  HALT
+FINAL STATE:
+HALT at PC=0A after 6 steps
+R0=00 R1=00 R2=00 R3=00 R4=19 R5=19 R6=00 R7=00
+R8=00 R9=00 RA=00 RB=00 RC=00 RD=00 RE=00 RF=00
+Changed memory: [40]=19

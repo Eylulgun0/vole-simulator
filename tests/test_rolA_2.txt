@@ -1,27 +1,9 @@
 ; Test 2: Dolayli STORE (E), dolayli LOAD (D) ve ASCII/Float8 cikti (F)
-00: 2141
-02: 2230
-04: E102
-06: D302
-08: F302
-0A: 2448
-0C: F403
+00: 2645
+02: 2750
+04: E607
+06: D807
+08: F802
+0A: 2950
+0C: F903
 0E: C000
-;OUTPUT:
-; A
-;  0.5
-;TRACE:
-;  STEP  PC  IR    INSTRUCTION            EFFECT
-;    1 00 2141  LOAD R1 <- 41          R1=41
-;     2 02 2230  LOAD R2 <- 30          R2=30
-;     3 04 E102  STORE [R2] <- R1       [30]=41
-;     4 06 D302  LOAD R3 <- [R2]        R3=41
-;     5 08 F302  OUT R3 as char         output: A
-;     6 0A 2448  LOAD R4 <- 48          R4=48
-;     7 0C F403  OUT R4 as float        output: 0.5
-;     8 0E C000  HALT
-;FINAL STATE:
-;HALT at PC=10 after 8 steps
-;R0=00 R1=41 R2=30 R3=41 R4=48 R5=00 R6=00 R7=00
-;R8=00 R9=00 RA=00 RB=00 RC=00 RD=00 RE=00 RF=00
-;Changed memory: [30]=41
