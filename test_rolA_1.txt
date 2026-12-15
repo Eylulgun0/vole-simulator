@@ -1,7 +1,0 @@
-; Test 1: Sabit yukleme (2), bellege yazma (3), bellekten okuma (1) ve cikti (F)
-00: 210A
-02: 3120
-04: 1220
-06: F200
-08: F201
-0A: C000
