@@ -1,6 +1,6 @@
 OUTPUT:
   E
-  0.0
+  2.0
 TRACE:
   STEP  PC  IR    INSTRUCTION            EFFECT
      1 00 2645  LOAD R6 <- 45          R6=45
@@ -8,11 +8,11 @@ TRACE:
      3 04 E607  STORE [R7] <- R6       [50]=45
      4 06 D807  LOAD R8 <- [R7]        R8=45
      5 08 F802  OUT R8 as char         output: E
-     6 0A 2950  LOAD R9 <- 50          R9=50
-     7 0C F903  OUT R9 as float        output: 0.0
+     6 0A 2968  LOAD R9 <- 68          R9=68
+     7 0C F903  OUT R9 as float        output: 2.0
      8 0E C000  HALT
 FINAL STATE:
 HALT at PC=0E after 8 steps
 R0=00 R1=00 R2=00 R3=00 R4=00 R5=00 R6=45 R7=50
-R8=45 R9=50 RA=00 RB=00 RC=00 RD=00 RE=00 RF=00
+R8=45 R9=68 RA=00 RB=00 RC=00 RD=00 RE=00 RF=00
 Changed memory: [50]=45
