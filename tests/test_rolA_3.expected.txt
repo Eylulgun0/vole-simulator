@@ -1,0 +1,8 @@
+LOAD ERRORS:
+satir 3: ':' eksik
+satir 4: Gecersiz hex deger: 20ZZ
+satir 5: Gecersiz deger uzunlugu: 12345
+satir 6: Gecersiz deger uzunlugu: 3
+satir 8: Gecersiz adres uzunlugu
+satir 9: Gecersiz adress: 256
+6 error(s) found. Program not run.
