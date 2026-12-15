@@ -80,7 +80,7 @@ def main():
         for line in cpu.trace:
             print(line)
     print("FINAL STATE:")
-    print(f"{cpu.halt_reason} at PC={fmt_hex(cpu.pc)} after {cpu.step_count} steps")
+    print(f"{cpu.halt_reason} at PC={fmt_hex(cpu.halt_address)} after {cpu.step_count} steps")
     for i in range(16):
         end_char= "\n" if (i%8==7) else " "
         print(f"R{i:X}={fmt_hex(cpu.registers[i])}", end=end_char)
