@@ -20,7 +20,7 @@ class Memory:
         def _is_valid_hex(text: str) -> bool:
          return len(text) > 0 and all(ch in _HEX_CHARS for ch in text)
         try:
-            with open(filename, 'r', encoding='utf-8') as f:
+            with open(filename, 'r', encoding='utf-8-sig') as f:
              for line_num, raw_line in enumerate(f, start=1):
                 line = raw_line.split(';')[0].strip()
                 if not line:
@@ -57,7 +57,9 @@ class Memory:
                 except ValueError as e:
                     errors.append(f"satir {line_num}: {e}")
         except FileNotFoundError:
-                    errors.append(f"Dosya bulunamadi: {filename}")
+            errors.append(f"Dosya bulunamadi: {filename}")
+        except UnicodeDecodeError:
+            errors.append("Dosya okunamadi: gecersiz karakter kodlamasi")
         except OSError as e:
             errors.append(f"Dosya okuma hatasi: {e}")
         if errors:
