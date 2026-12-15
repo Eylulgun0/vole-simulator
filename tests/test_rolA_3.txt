@@ -1,0 +1,9 @@
+; Test 3: Hatali dosya - yukleyici tum hatali satirlari bildirmeli, programi calistirmamali
+00: 2005
+02 3006
+04: 20ZZ
+06: 12345
+08: 3
+0A: C000
+100: 00
+FF: 1234
